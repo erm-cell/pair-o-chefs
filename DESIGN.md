@@ -42,6 +42,6 @@ Contrast: navy on cream 11.6:1, slate on cream 5.9:1, cream on navy 11.6:1. All 
 
 ## Imagery
 
-- Logo: `logo.svg` (recreation of the supplied logo; replace with the original file if wanted).
+- Logo: `logo.png` (the supplied logo image, cropped to the ring).
 - No stock photos. Placeholder art uses the two-fish motif; swap for real dish photos in `main.js` (`image` field).
 - Icons: simple inline SVG line icons, 1.5px stroke, navy.
