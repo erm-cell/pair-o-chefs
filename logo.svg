@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Pair O' Chefs logo">
+  <rect width="400" height="400" fill="#F9F5EA"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#1F3550" stroke-width="4"/>
+  <g fill="none" stroke="#1F3550" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- chef hat -->
+    <path d="M152 140 h34 v-10 a11 11 0 0 0 4 -20 a14 14 0 0 0 -26 -4 a12 12 0 0 0 -12 24 z"/>
+    <path d="M152 140 v10 h34 v-10"/>
+    <!-- fish 1 -->
+    <g transform="rotate(-12 200 190)">
+      <ellipse cx="190" cy="190" rx="50" ry="18"/>
+      <path d="M240 190 L268 172 L268 208 Z"/>
+      <circle cx="160" cy="186" r="2.5" fill="#1F3550"/>
+      <path d="M180 178 q10 12 0 24 M196 175 q10 15 0 30"/>
+    </g>
+    <!-- fish 2 -->
+    <g transform="rotate(12 200 190)">
+      <ellipse cx="210" cy="190" rx="50" ry="18"/>
+      <path d="M160 190 L132 172 L132 208 Z"/>
+      <circle cx="240" cy="186" r="2.5" fill="#1F3550"/>
+      <path d="M220 178 q-10 12 0 24 M204 175 q-10 15 0 30"/>
+    </g>
+  </g>
+  <g fill="#1F3550" font-family="Montserrat, Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="200" y="268" font-size="32" letter-spacing="1">PAIR O'</text>
+    <text x="200" y="304" font-size="32" letter-spacing="1">CHEFS</text>
+  </g>
+</svg>
