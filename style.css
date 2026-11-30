@@ -294,14 +294,10 @@ body.checkout { background: var(--cream-200); }
 .inv-foot { margin-top: var(--s4); font-size: 14px; text-align: center; }
 .inv-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; justify-content: center; margin-top: var(--s4); padding-top: var(--s3); border-top: 1px dashed var(--slate-400); }
 
-@media print {
-  .no-print, .header, .toast, .topbar { display: none !important; }
-  body.checkout { background: #fff; }
-  .inv-wrap { padding: 0; }
-  .invoice { box-shadow: none; border: 0; padding: 0; max-width: none; }
-  .form input, .form select, .form textarea { border: 0; border-bottom: 1px solid #999; padding: 4px 0; }
-  .no-print-break { break-inside: avoid; }
 }
 button.link-quiet { background: none; border: 0; border-bottom: 2px solid var(--focus); cursor: pointer; font-family: var(--font-body); border-radius: 0; }
 .inv-totals { column-gap: 0; }
 .inv-totals dd { padding-left: var(--s3); }
+
+.note.r { text-align: right; }
+.inv-form input:disabled, .inv-form textarea:disabled { background: var(--cream-100); color: var(--navy-900); opacity: 1; }
