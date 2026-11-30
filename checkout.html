@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="checkout">
-  <header class="header no-print">
+  <header class="header">
     <div class="container">
       <a class="brand" href="index.html" aria-label="Pair O' Chefs home"><img src="logo.png" alt="Pair O' Chefs" width="68" height="68"></a>
       <a class="link-quiet" href="index.html#menu" id="backLink">← Back to menu</a>
@@ -43,25 +43,20 @@
             <dl>
               <dt>No.</dt><dd id="invNo">—</dd>
               <dt>Date</dt><dd id="invDate">—</dd>
-              <dt>Status</dt><dd><span class="badge" id="invStatus">UNPAID</span></dd>
+              <dt>Status</dt><dd><span class="badge" id="invStatus">DRAFT</span></dd>
             </dl>
           </div>
         </div>
 
         <section class="inv-sec">
-          <h2>Bill to</h2>
+          <h2>Deliver to</h2>
           <form class="form inv-form" id="custForm" novalidate>
             <label>Name *<input name="name" type="text" required autocomplete="name"></label>
             <label>Phone / WhatsApp *<input name="phone" type="tel" required autocomplete="tel"></label>
-            <label>Order type
-              <select name="type" id="orderType">
-                <option value="pickup">Pickup at branch</option>
-                <option value="delivery">Delivery</option>
-              </select>
-            </label>
-            <label id="addrRow" hidden>Delivery address *<textarea name="address" rows="2" autocomplete="street-address"></textarea></label>
-            <label class="full">Notes (allergies, time, etc.)<textarea name="notes" rows="2"></textarea></label>
+            <label class="full">Delivery address *<textarea name="address" rows="2" required autocomplete="street-address"></textarea></label>
+            <label class="full">Notes (allergies, preferred time, landmarks)<textarea name="notes" rows="2"></textarea></label>
           </form>
+          <p class="note">Delivery only. We do not take walk-in orders.</p>
         </section>
 
         <section class="inv-sec">
@@ -72,20 +67,29 @@
               <span role="columnheader" class="r">Price</span>
               <span role="columnheader" class="c">Qty</span>
               <span role="columnheader" class="r">Amount</span>
-              <span class="no-print"></span>
+              <span></span>
             </div>
             <div id="rows"></div>
           </div>
           <dl class="inv-totals">
             <dt>Subtotal</dt><dd id="subtotal">Rp0</dd>
+            <dt>Unique code</dt><dd id="uniq">Rp0</dd>
             <dt>Delivery fee</dt><dd id="delivery">Confirmed on WhatsApp</dd>
-            <dt class="grand">Total due</dt><dd class="grand" id="total">Rp0</dd>
+            <dt class="grand">Total to pay</dt><dd class="grand" id="total">Rp0</dd>
           </dl>
+          <p class="note r">The unique code lets us match your payment to this invoice. Please pay the exact total.</p>
         </section>
 
-        <section class="inv-sec no-print-break">
+        <section class="inv-sec" id="placeSec">
+          <div class="inv-actions">
+            <button type="button" class="btn" id="placeBtn">Place order &amp; show payment</button>
+            <button type="button" class="link-quiet" id="clearBtn">Clear cart</button>
+          </div>
+        </section>
+
+        <section class="inv-sec" id="paySec" hidden>
           <h2>Payment</h2>
-          <div class="pay-tabs no-print" role="tablist">
+          <div class="pay-tabs" role="tablist">
             <button type="button" role="tab" class="chip" id="tabQris" aria-pressed="true">QRIS</button>
             <button type="button" role="tab" class="chip" id="tabBank" aria-pressed="false">Bank transfer</button>
           </div>
@@ -96,24 +100,23 @@
             </div>
             <ol class="pay-steps">
               <li>Open any e-wallet or mobile banking app and choose <strong>Scan / QRIS</strong>.</li>
-              <li>Scan the code and enter exactly <strong id="payAmount">Rp0</strong>.</li>
+              <li>Scan the code and enter exactly <strong class="payAmount">Rp0</strong>.</li>
               <li>Take a screenshot of the receipt.</li>
               <li>Tap <strong>I've paid</strong> below and send the receipt on WhatsApp.</li>
             </ol>
           </div>
           <div class="pay" id="payBank" hidden>
             <div id="bankList" class="bank-list"></div>
-            <p class="note">Transfer exactly <strong id="payAmount2">Rp0</strong>, then tap <strong>I've paid</strong> and send the receipt on WhatsApp.</p>
+            <p class="note">Transfer exactly <strong class="payAmount">Rp0</strong>, then tap <strong>I've paid</strong> and send the receipt on WhatsApp.</p>
+          </div>
+
+          <p class="inv-foot">Your order is confirmed once we receive your payment receipt. We send your official receipt after payment is verified.</p>
+
+          <div class="inv-actions">
+            <button type="button" class="btn" id="paidBtn">I've paid — send receipt on WhatsApp</button>
+            <button type="button" class="link-quiet" id="cancelBtn">Cancel order</button>
           </div>
         </section>
-
-        <p class="inv-foot">Your order is confirmed once we receive your payment receipt. Thank you for eating with us.</p>
-
-        <div class="inv-actions no-print">
-          <button type="button" class="btn" id="paidBtn">I've paid — send receipt on WhatsApp</button>
-          <button type="button" class="btn btn--secondary" id="printBtn">Print / Save PDF</button>
-          <button type="button" class="link-quiet" id="clearBtn">Clear cart</button>
-        </div>
       </article>
     </div>
   </main>
