@@ -2,7 +2,7 @@
   "use strict";
 
   /* ---------- CONFIG: edit these ---------- */
-  var WHATSAPP = "6281200000000"; // country code + number, no + or spaces
+  var WHATSAPP = (window.POC_CONFIG || {}).whatsapp || "6281200000000"; // set in config.js
 
   // Sample dishes. Put a photo path in `image` (e.g. "img/snapper.jpg") to replace the placeholder.
   var DISHES = [
@@ -104,7 +104,16 @@
 
   /* ---------- Cart ---------- */
   function count() { return Object.keys(cart).reduce(function (n, k) { return n + cart[k]; }, 0); }
-  function saveCart() { store("poc-cart", JSON.stringify(cart)); $("#cartCount").textContent = count(); }
+  function saveCart() {
+    store("poc-cart", JSON.stringify(cart));
+    // snapshot of cart lines so checkout.html can show names and prices
+    var lines = Object.keys(cart).map(function (id) {
+      var d = DISHES.filter(function (x) { return String(x.id) === id; })[0];
+      return d ? { id: d.id, name: d.name, price: d.price, qty: cart[id] } : null;
+    }).filter(Boolean);
+    store("poc-cart-lines", JSON.stringify(lines));
+    $("#cartCount").textContent = count();
+  }
   function toast(msg) {
     var el = $("#toast"); el.textContent = msg; el.classList.add("is-on");
     clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("is-on"); }, 1800);
@@ -139,7 +148,7 @@
 
     if (el.id === "cartBtn") {
       if (!count()) { toast(t("cart_empty")); return; }
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(orderText()), "_blank", "noopener");
+      window.location.href = "checkout.html";
       return;
     }
 

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice — Pair O' Chefs</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1F3550">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout">
+  <header class="header no-print">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Pair O' Chefs home"><img src="logo.png" alt="Pair O' Chefs" width="68" height="68"></a>
+      <a class="link-quiet" href="index.html#menu" id="backLink">← Back to menu</a>
+    </div>
+  </header>
+
+  <main class="inv-wrap">
+    <div class="container">
+      <div id="empty" class="inv-empty" hidden>
+        <h1>Your cart is empty</h1>
+        <p>Add a few dishes first, then come back to see your invoice.</p>
+        <a class="btn" href="index.html#menu">Browse the menu</a>
+      </div>
+
+      <article class="invoice" id="invoice" hidden>
+        <div class="inv-head">
+          <div class="inv-brand">
+            <img src="logo.png" alt="" width="72" height="72">
+            <div>
+              <strong id="storeName">Pair O' Chefs</strong>
+              <span id="storeAddr"></span>
+              <span id="storeMail"></span>
+            </div>
+          </div>
+          <div class="inv-meta">
+            <h1>INVOICE</h1>
+            <dl>
+              <dt>No.</dt><dd id="invNo">—</dd>
+              <dt>Date</dt><dd id="invDate">—</dd>
+              <dt>Status</dt><dd><span class="badge" id="invStatus">UNPAID</span></dd>
+            </dl>
+          </div>
+        </div>
+
+        <section class="inv-sec">
+          <h2>Bill to</h2>
+          <form class="form inv-form" id="custForm" novalidate>
+            <label>Name *<input name="name" type="text" required autocomplete="name"></label>
+            <label>Phone / WhatsApp *<input name="phone" type="tel" required autocomplete="tel"></label>
+            <label>Order type
+              <select name="type" id="orderType">
+                <option value="pickup">Pickup at branch</option>
+                <option value="delivery">Delivery</option>
+              </select>
+            </label>
+            <label id="addrRow" hidden>Delivery address *<textarea name="address" rows="2" autocomplete="street-address"></textarea></label>
+            <label class="full">Notes (allergies, time, etc.)<textarea name="notes" rows="2"></textarea></label>
+          </form>
+        </section>
+
+        <section class="inv-sec">
+          <h2>Items</h2>
+          <div class="inv-table" role="table" aria-label="Order items">
+            <div class="inv-row inv-row--head" role="row">
+              <span role="columnheader">Item</span>
+              <span role="columnheader" class="r">Price</span>
+              <span role="columnheader" class="c">Qty</span>
+              <span role="columnheader" class="r">Amount</span>
+              <span class="no-print"></span>
+            </div>
+            <div id="rows"></div>
+          </div>
+          <dl class="inv-totals">
+            <dt>Subtotal</dt><dd id="subtotal">Rp0</dd>
+            <dt>Delivery fee</dt><dd id="delivery">Confirmed on WhatsApp</dd>
+            <dt class="grand">Total due</dt><dd class="grand" id="total">Rp0</dd>
+          </dl>
+        </section>
+
+        <section class="inv-sec no-print-break">
+          <h2>Payment</h2>
+          <div class="pay-tabs no-print" role="tablist">
+            <button type="button" role="tab" class="chip" id="tabQris" aria-pressed="true">QRIS</button>
+            <button type="button" role="tab" class="chip" id="tabBank" aria-pressed="false">Bank transfer</button>
+          </div>
+          <div class="pay" id="payQris">
+            <div class="qris-box">
+              <img id="qrisImg" alt="QRIS payment code" width="240" height="240">
+              <div class="qris-missing" id="qrisMissing" hidden>QRIS image not added yet.<br>Save yours as <code>qris.png</code> in the repo.</div>
+            </div>
+            <ol class="pay-steps">
+              <li>Open any e-wallet or mobile banking app and choose <strong>Scan / QRIS</strong>.</li>
+              <li>Scan the code and enter exactly <strong id="payAmount">Rp0</strong>.</li>
+              <li>Take a screenshot of the receipt.</li>
+              <li>Tap <strong>I've paid</strong> below and send the receipt on WhatsApp.</li>
+            </ol>
+          </div>
+          <div class="pay" id="payBank" hidden>
+            <div id="bankList" class="bank-list"></div>
+            <p class="note">Transfer exactly <strong id="payAmount2">Rp0</strong>, then tap <strong>I've paid</strong> and send the receipt on WhatsApp.</p>
+          </div>
+        </section>
+
+        <p class="inv-foot">Your order is confirmed once we receive your payment receipt. Thank you for eating with us.</p>
+
+        <div class="inv-actions no-print">
+          <button type="button" class="btn" id="paidBtn">I've paid — send receipt on WhatsApp</button>
+          <button type="button" class="btn btn--secondary" id="printBtn">Print / Save PDF</button>
+          <button type="button" class="link-quiet" id="clearBtn">Clear cart</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
