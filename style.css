@@ -301,3 +301,9 @@ button.link-quiet { background: none; border: 0; border-bottom: 2px solid var(--
 
 .note.r { text-align: right; }
 .inv-form input:disabled, .inv-form textarea:disabled { background: var(--cream-100); color: var(--navy-900); opacity: 1; }
+
+.header__right { display: flex; align-items: center; gap: var(--s3); }
+.lang--dark button { color: var(--navy-900); opacity: .6; }
+.lang--dark button[aria-pressed="true"] { opacity: 1; background: rgba(31, 53, 80, .12); }
+.inv-totals { max-width: 440px; }
+.inv-totals dt { white-space: nowrap; }
