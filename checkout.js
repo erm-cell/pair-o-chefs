@@ -16,6 +16,64 @@
     clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("is-on"); }, 2400);
   }
 
+
+  /* ---------- Language (shared with the main page) ---------- */
+  var T = {
+    en: {
+      back: "← Back to menu", empty_t: "Your cart is empty", empty_p: "Add a few dishes first, then come back to see your invoice.", empty_a: "Browse the menu",
+      inv_date: "Date", deliver_to: "Deliver to", f_name: "Name *", f_phone: "Phone / WhatsApp *", f_addr: "Delivery address *",
+      f_notes: "Notes (allergies, preferred time, landmarks)", only_note: "Delivery only. We do not take walk-in orders.",
+      items: "Items", h_item: "Item", h_price: "Price", h_qty: "Qty", h_amt: "Amount",
+      subtotal: "Subtotal", uniq: "Unique code", delivery: "Delivery fee", delivery_v: "Confirmed on WhatsApp", total: "Total to pay",
+      uniq_note: "The unique code lets us match your payment to this invoice. Please pay the exact total.",
+      place: "Place order & show payment", clear: "Clear cart", payment: "Payment", tab_bank: "Bank transfer",
+      qris_missing: "QRIS image not added yet.<br>Save yours as <code>qris.png</code> in the repo.",
+      st1: "Open any e-wallet or mobile banking app and choose <strong>Scan / QRIS</strong>.",
+      st2: "Scan the code and enter exactly <strong class=\"payAmount\">Rp0</strong>.",
+      st3: "Take a screenshot of the receipt.",
+      st4: "Tap <strong>I've paid</strong> below and send the receipt on WhatsApp.",
+      bank_note: "Transfer exactly <strong class=\"payAmount\">Rp0</strong>, then tap <strong>I've paid</strong> and send the receipt on WhatsApp.",
+      pay_foot: "Your order is confirmed once we receive your payment receipt. We send your official receipt after payment is verified.",
+      paid: "I've paid — send receipt on WhatsApp", paid_again: "Send receipt on WhatsApp again", cancel: "Cancel order",
+      s_draft: "DRAFT", s_placed: "AWAITING PAYMENT", s_claimed: "PAYMENT SENT",
+      t_name: "Please enter your name.", t_phone: "Please enter your phone number.", t_addr: "Please enter your delivery address.",
+      c_clear: "Clear everything in your cart?", c_cancel: "Cancel this order? If you already paid, please message us on WhatsApp instead.",
+      less: "Less", more: "More", remove: "Remove", locale: "en-GB"
+    },
+    id: {
+      back: "← Kembali ke menu", empty_t: "Keranjang masih kosong", empty_p: "Tambahkan beberapa hidangan dulu, lalu kembali untuk melihat invoice Anda.", empty_a: "Lihat menu",
+      inv_date: "Tanggal", deliver_to: "Dikirim ke", f_name: "Nama *", f_phone: "Telepon / WhatsApp *", f_addr: "Alamat pengantaran *",
+      f_notes: "Catatan (alergi, jam yang diinginkan, patokan alamat)", only_note: "Hanya pesan antar. Kami tidak melayani pesanan di tempat.",
+      items: "Pesanan", h_item: "Menu", h_price: "Harga", h_qty: "Jml", h_amt: "Jumlah",
+      subtotal: "Subtotal", uniq: "Kode unik", delivery: "Ongkos kirim", delivery_v: "Dikonfirmasi lewat WhatsApp", total: "Total bayar",
+      uniq_note: "Kode unik membantu kami mencocokkan pembayaran Anda dengan invoice ini. Mohon bayar sesuai total persis.",
+      place: "Buat pesanan & tampilkan pembayaran", clear: "Kosongkan keranjang", payment: "Pembayaran", tab_bank: "Transfer bank",
+      qris_missing: "Gambar QRIS belum ditambahkan.<br>Simpan sebagai <code>qris.png</code> di repo.",
+      st1: "Buka e-wallet atau aplikasi mobile banking, lalu pilih <strong>Scan / QRIS</strong>.",
+      st2: "Scan kode ini dan masukkan nominal persis <strong class=\"payAmount\">Rp0</strong>.",
+      st3: "Screenshot bukti pembayaran.",
+      st4: "Tekan <strong>Saya sudah bayar</strong> di bawah dan kirim bukti bayar lewat WhatsApp.",
+      bank_note: "Transfer nominal persis <strong class=\"payAmount\">Rp0</strong>, lalu tekan <strong>Saya sudah bayar</strong> dan kirim bukti bayar lewat WhatsApp.",
+      pay_foot: "Pesanan Anda dikonfirmasi setelah kami menerima bukti pembayaran. Struk resmi kami kirim setelah pembayaran diverifikasi.",
+      paid: "Saya sudah bayar — kirim bukti lewat WhatsApp", paid_again: "Kirim bukti lewat WhatsApp lagi", cancel: "Batalkan pesanan",
+      s_draft: "DRAFT", s_placed: "MENUNGGU PEMBAYARAN", s_claimed: "BUKTI DIKIRIM",
+      t_name: "Mohon isi nama Anda.", t_phone: "Mohon isi nomor telepon Anda.", t_addr: "Mohon isi alamat pengantaran.",
+      c_clear: "Kosongkan semua isi keranjang?", c_cancel: "Batalkan pesanan ini? Jika sudah membayar, mohon hubungi kami lewat WhatsApp.",
+      less: "Kurangi", more: "Tambah", remove: "Hapus", locale: "id-ID"
+    }
+  };
+  var lang = "en";
+  var savedLang = store("poc-lang");
+  if (savedLang && T[savedLang]) lang = savedLang;
+  function t(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
+
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+  }
+
   /* ---------- State ---------- */
   var lines = [];
   try { lines = JSON.parse(store("poc-cart-lines") || "[]") || []; } catch (e) { lines = []; }
@@ -73,9 +131,9 @@
   }
 
   /* ---------- Render ---------- */
-  var LABEL = { draft: "DRAFT", placed: "AWAITING PAYMENT", claimed: "PAYMENT SENT" };
-
+  
   function render() {
+    applyStatic();
     var has = lines.length > 0;
     $("#empty").hidden = has;
     $("#invoice").hidden = !has;
@@ -87,12 +145,12 @@
         '<span class="nm" role="cell">' + esc(l.name) + "</span>" +
         '<span class="r" role="cell">' + rp(l.price) + "</span>" +
         '<span class="c qty" role="cell">' +
-          (lock ? "" : '<button type="button" class="qbtn" data-dec="' + i + '" aria-label="Less ' + esc(l.name) + '">−</button>') +
+          (lock ? "" : '<button type="button" class="qbtn" data-dec="' + i + '" aria-label="' + t("less") + ' ' + esc(l.name) + '">−</button>') +
           "<b>" + l.qty + "</b>" +
-          (lock ? "" : '<button type="button" class="qbtn" data-inc="' + i + '" aria-label="More ' + esc(l.name) + '">+</button>') +
+          (lock ? "" : '<button type="button" class="qbtn" data-inc="' + i + '" aria-label="' + t("more") + ' ' + esc(l.name) + '">+</button>') +
         "</span>" +
         '<span class="r amt" role="cell">' + rp(l.price * l.qty) + "</span>" +
-        (lock ? "<span></span>" : '<button type="button" class="rm" data-rm="' + i + '" aria-label="Remove ' + esc(l.name) + '">✕</button>') +
+        (lock ? "<span></span>" : '<button type="button" class="rm" data-rm="' + i + '" aria-label="' + t("remove") + ' ' + esc(l.name) + '">✕</button>') +
         "</div>";
     }).join("");
 
@@ -102,15 +160,15 @@
     $$(".payAmount").forEach(function (el) { el.textContent = rp(total()); });
 
     $("#invNo").textContent = inv.no;
-    $("#invDate").textContent = new Date(inv.date).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    $("#invDate").textContent = new Date(inv.date).toLocaleDateString(t("locale"), { day: "2-digit", month: "short", year: "numeric" });
     var badge = $("#invStatus");
-    badge.textContent = LABEL[inv.stage];
+    badge.textContent = t("s_" + inv.stage);
     badge.className = "badge" + (inv.stage !== "draft" ? " badge--wait" : "");
 
     $("#placeSec").hidden = lock;
     $("#paySec").hidden = !lock;
     $$("#custForm input, #custForm textarea").forEach(function (el) { el.disabled = lock; });
-    $("#paidBtn").textContent = inv.stage === "claimed" ? "Send receipt on WhatsApp again" : "I've paid — send receipt on WhatsApp";
+    $("#paidBtn").textContent = inv.stage === "claimed" ? t("paid_again") : t("paid");
   }
 
   $("#storeName").textContent = CFG.storeName || "Pair O' Chefs";
@@ -154,12 +212,18 @@
     return '<div class="bank"><strong>' + esc(b.bank) + "</strong><span>" + esc(b.number) + "</span><span>a/n " + esc(b.name) + "</span></div>";
   }).join("");
 
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".lang button");
+    if (!b) return;
+    lang = b.dataset.lang; store("poc-lang", lang); render();
+  });
+
   /* ---------- Actions ---------- */
   function validate() {
     var c = customer(), f = form.elements;
-    if (!c.name) { toast("Please enter your name."); f.name.focus(); return false; }
-    if (!c.phone) { toast("Please enter your phone number."); f.phone.focus(); return false; }
-    if (!c.address) { toast("Please enter your delivery address."); f.address.focus(); return false; }
+    if (!c.name) { toast(t("t_name")); f.name.focus(); return false; }
+    if (!c.phone) { toast(t("t_phone")); f.phone.focus(); return false; }
+    if (!c.address) { toast(t("t_addr")); f.address.focus(); return false; }
     return true;
   }
 
@@ -173,12 +237,13 @@
 
   $("#paidBtn").addEventListener("click", function () {
     var c = customer();
-    var msg = "Hi " + (CFG.storeName || "Pair O' Chefs") + ", I have paid for invoice " + inv.no + ".\n\n" +
+    // The shop owner reads this, so it is always in Indonesian.
+    var msg = "Halo " + (CFG.storeName || "Pair O' Chefs") + ", saya sudah membayar invoice " + inv.no + ".\n\n" +
       lines.map(function (l) { return "- " + l.qty + "x " + l.name + " (" + rp(l.price * l.qty) + ")"; }).join("\n") +
-      "\nSubtotal: " + rp(subtotal()) + "\nUnique code: " + rp(inv.code) + "\nTotal paid: " + rp(total()) + "\n\n" +
-      "Name: " + c.name + "\nPhone: " + c.phone + "\nDeliver to: " + c.address +
-      (c.notes ? "\nNotes: " + c.notes : "") +
-      "\n\nI will attach the payment receipt here.";
+      "\nSubtotal: " + rp(subtotal()) + "\nKode unik: " + rp(inv.code) + "\nTotal dibayar: " + rp(total()) + "\n\n" +
+      "Nama: " + c.name + "\nTelepon: " + c.phone + "\nAlamat: " + c.address +
+      (c.notes ? "\nCatatan: " + c.notes : "") +
+      "\n\nBukti pembayaran saya lampirkan di chat ini.";
     inv.stage = "claimed"; saveInv();
     log("PAID_CLAIMED");
     render();
@@ -190,11 +255,11 @@
     lines = []; persistCart(); newInvoice(); render();
   }
   $("#clearBtn").addEventListener("click", function () {
-    if (!confirm("Clear everything in your cart?")) return;
+    if (!confirm(t("c_clear"))) return;
     reset();
   });
   $("#cancelBtn").addEventListener("click", function () {
-    if (!confirm("Cancel this order? If you already paid, please message us on WhatsApp instead.")) return;
+    if (!confirm(t("c_cancel"))) return;
     reset("CANCELLED");
   });
 
